@@ -1,0 +1,23 @@
+.header_main_bg{
+    background: linear-gradient(145deg, #000000, #1e1820 77%,  #1a1827  100%);
+    color: rgb(255, 255, 255);
+}
+
+.hedear_tabs{
+    background: rgba(29, 0, 35, 0.8);
+    border: 1px solid rgba(251, 207, 232, 0.3);
+    font-size: 20px;
+}
+
+.hedera_api_call_layout{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: white;
+}
+
+.hedera_api_call_flow{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
