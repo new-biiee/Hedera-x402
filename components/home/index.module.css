@@ -1,0 +1,62 @@
+.header_main_bg{
+    background: linear-gradient(145deg, #000000, #1e1820 37%,  #1a1827, #2c1a28 75%);
+    color: rgb(255, 255, 255);
+}
+.header_main_parent_holder{
+    display: flex;
+    justify-content: space-between;
+}
+.header_main_holder{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+.header_main_title_section{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+.header_main_body{
+    font-weight: 700;
+    font-size: 64px;
+    color: rgb(213, 100, 214);
+}
+.header_main_title{
+    font-weight: 600;
+    font-size: 52px;
+}
+.header_main_title_section p{
+    font-size: 20px;
+}
+
+.hedera_grid_bg{
+    background: linear-gradient(155deg, #000000 35%, #140f25, #2c1a28 75%);
+    color: rgb(255, 255, 255);
+}
+
+/* .footer_main_bg{
+    background: linear-gradient(145deg, #16081e 35%,#2c1a28 75%);
+    color: rgb(255, 255, 255);
+} */
+
+@media (max-width: 1024px) {
+    .header_main_parent_holder {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .header_main_body {
+        font-size: clamp(36px, 8vw, 52px);
+        line-height: 1.05;
+    }
+
+    .header_main_title {
+        font-size: clamp(28px, 6.5vw, 44px);
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 640px) {
+    .header_main_title_section p {
+        font-size: 16px;
+    }
+}
