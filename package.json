@@ -1,6 +1,6 @@
 {
   "name": "hedera-x402",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "HTTP 402 Payment Protocol SDK for Hedera - Axios-compatible payment wrapper with automatic network detection and zero fallbacks",
   "author": "",
   "license": "MIT",
@@ -46,9 +46,9 @@
       "types": "./dist/src/types/index.d.ts",
       "default": "./dist/src/types/index.js"
     },
-    "./arc8004": {
-      "types": "./dist/src/arc8004/index.d.ts",
-      "default": "./dist/src/arc8004/index.js"
+    "./erc8004": {
+      "types": "./dist/src/erc8004/index.d.ts",
+      "default": "./dist/src/erc8004/index.js"
     }
   },
   "scripts": {

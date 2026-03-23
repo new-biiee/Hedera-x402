@@ -3,7 +3,6 @@
         <img src="./app/assets/logo_white.png" width="255" alt="x402 logo">
     </a>
 
-![npm downloads](https://img.shields.io/npm/dt/hedera-x402?style=flat&label=npm%20downloads&color=green)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-15+-black.svg)](https://nextjs.org/)
 [![Hedera](https://img.shields.io/badge/Hedera-Testnet%20%7C%20Mainnet-8B5CF6.svg)](https://hedera.com)
@@ -76,46 +75,47 @@ The SDK abstracts the negotiation between the Client/Agent, the Protected API, a
 
 ```mermaid
 sequenceDiagram
-    actor User as Client / AI Agent
-    participant SDK as x402axios SDK
-    participant API as Protected API Server
-    participant FAC as Facilitator Service
-    participant HED as Hedera Network (Nodes/Mirror)
-
-    Note over User,HED: Phase 1: Discovery & 402 Challenge
-    User->>SDK: Request protected resource
-    SDK->>API: GET /api/protected-resource
-    API-->>SDK: 402 Payment Required
-    Note right of API: Headers:<br/>X-PAYMENT-REQUIRED: amount, recipient, network
-
-    Note over User,HED: Phase 2: Local Signing & Authorization
-    SDK->>SDK: Extract requirements from header
-    SDK->>SDK: buildSignedTransferTx()
-    Note right of SDK: Signs HBAR or HTS Token transfer locally.<br/>Private key never leaves the client.
-    SDK->>SDK: Serialize signed transaction to Hex
-
-    Note over User,HED: Phase 3: Verification & aBFT Settlement
-    SDK->>API: GET /api/protected-resource
-    Note right of SDK: Headers:<br/>X-PAYMENT: [hex_signed_transaction]
-
-    API->>FAC: Forward X-PAYMENT for settlement
-
-    critical aBFT On-Chain Settlement
-        FAC->>HED: executeSerializedTx()
-        HED-->>FAC: Transaction Receipt (SUCCESS)
+    autonumber
+    participant Agent as AI Agent (Client)
+    participant API as API Server (Middleware)
+    participant Facil as Facilitator Service
+    
+    box rgba(139, 92, 246, 0.1) Hedera Network
+    participant HTS as Token Service (HTS)
+    participant SC as Smart Contracts
+    participant HCS as Consensus Service (HCS)
     end
 
-    opt ERC-8004 Trust Layer Update
-        FAC->>HED: submitReputationMessage() via HCS
-        Note right of FAC: Records immutable feedback on-chain.
-    end
+    %% Phase 1: Identity
+    Note over Agent, HTS: Phase 1: Agent Identity (ERC-8004)
+    Agent->>HTS: Present Agent Identity NFT (AGID)
+    HTS-->>API: Confirm Agent Capabilities & Registration
 
-    FAC-->>API: success=true, txHash=0.0.x@...
+    %% Phase 2: Challenge
+    Note over Agent, API: Phase 2: The Protocol Handshake
+    Agent->>API: Request Premium API Resource
+    API-->>Agent: HTTP 402: Payment Required (Amount, Network, Recipient)
 
-    Note over User,HED: Phase 4: Secure Resource Delivery
-    API-->>SDK: 200 OK + Resource Data
-    Note right of API: Header: X-PAYMENT-RESPONSE — settled=true, txHash
-    SDK-->>User: Delivery Confirmed
+    %% Phase 3: Payment
+    Note over Agent, HTS: Phase 3: Zero-Custody Settlement
+    Agent->>Agent: Locally sign HBAR/USDC transfer (Private keys stay local)
+    Agent->>API: Retry Request + Signed Transaction Header
+    API->>Facil: Forward transaction for verification & settlement
+    Facil->>HTS: Submit to Hedera nodes for aBFT Finality
+    HTS-->>Facil: Settlement Confirmed (Returns Tx Hash)
+    Facil-->>API: Payment Successful
+
+    %% Phase 4: Validation
+    Note over API, SC: Phase 4: Cryptographic Task Validation
+    API->>API: Execute Business Logic / Data Fetch
+    API->>SC: Record task result hash (ValidationRegistry)
+    SC-->>API: Proof of execution anchored on-chain
+
+    %% Phase 5: Delivery & Reputation
+    Note over Agent, HCS: Phase 5: Delivery & Reputation Logging
+    API-->>Agent: HTTP 200: Deliver Resource + Payment Receipt
+    Agent->>HCS: Submit Trust Score & Feedback (ReputationRegistry)
+    HCS-->>Agent: Immutable, timestamped audit log saved
 ```
 
 ### Key Architectural Components
