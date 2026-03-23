@@ -8,18 +8,18 @@ import Footer from './Footer';
 export default function HederaGrid() {
   const featureCards = [
     {
-      title: "Zero Payment Logic",
-      description: "Just configure middleware. Your API routes stay clean-no payment code needed.",
+      title: "Drop-in Middleware",
+      description: "One import in middleware.ts protects any route. No payment logic in your handlers — the SDK intercepts, verifies, and settles automatically.",
       icon: <Code2 className="w-5 h-5 text-pink-200" />,
     },
     {
-      title: "Fast Finality",
-      description: "Built on Hedera blockchain. Verification in <50ms, settlement in 1-3 seconds.",
+      title: "$0.0001 Per Request",
+      description: "Hedera's fixed-fee model makes true micropayments viable. No gas surprises — agents and clients pay only the API price in HBAR.",
       icon: <Zap className="w-5 h-5 text-pink-200" />,
     },
     {
-      title: "x402 Compliant",
-      description: "Follows Coinbase x402 specification for machine-to-machine micropayments.",
+      title: "ERC-8004 Trust Layer",
+      description: "On-chain agent identity via HTS soul-bound NFTs and tamper-proof reputation logs on HCS — built for the agentic economy.",
       icon: <Shield className="w-5 h-5 text-pink-200" />,
     },
   ];
@@ -27,11 +27,11 @@ export default function HederaGrid() {
   const implementationCards = [
     {
       step: 1,
-      title: "Configure middleware",
+      title: "Protect your routes",
       points: [
-        "Set recipient address",
-        "Configure protected routes",
-        "Set price per request",
+        "Set your HBAR recipient address",
+        "Define per-route pricing",
+        "One file, zero boilerplate",
       ],
       code: `// middleware.ts
 import { paymentMiddleware }
@@ -53,11 +53,11 @@ export const middleware =
     },
     {
       step: 2,
-      title: "Write your API route",
+      title: "Write normal API logic",
       points: [
-        "No payment logic needed",
-        "Payment verified automatically",
-        "Focus on your business logic",
+        "Payment verified before your handler runs",
+        "No SDK imports needed in routes",
+        "Focus purely on business logic",
       ],
       code: `// route.ts
 import { NextResponse }
@@ -75,11 +75,11 @@ export async function GET() {
     },
     {
       step: 3,
-      title: "Client pays automatically",
+      title: "Agents pay automatically",
       points: [
-        "Detects 402 response",
-        "Signs transaction",
-        "Retries with payment",
+        "x402axios detects 402 responses",
+        "Signs and submits HBAR transfer",
+        "Retries with valid payment proof",
       ],
       code: `// client.ts
 import { x402axios }
@@ -117,10 +117,10 @@ console.log(result.data);`,
         <div className="container mx-auto px-6 pb-24 max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-3">
-              Simple to implement
+              Get started in three steps
             </h2>
             <p className="text-pink-100/85">
-              Three steps to monetize your APIs
+              From install to a fully paid API in minutes
             </p>
           </div>
 

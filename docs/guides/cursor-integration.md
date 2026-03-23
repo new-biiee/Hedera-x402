@@ -43,23 +43,27 @@ Once the MDC file is loaded, Cursor will automatically understand how to integra
 ## What the MDC File Provides
 
 ### Installation & Setup
+
 - Complete package installation instructions
 - Environment variable configuration
 - Framework-specific setup guides
 
 ### Code Examples
+
 - **Next.js**: Middleware setup and API route protection
 - **Express.js**: Server-side payment handling
 - **React**: Client-side payment integration
 - **TypeScript**: Type declarations and configuration
 
 ### Best Practices
+
 - Security guidelines for private key handling
 - Network configuration (testnet/mainnet)
 - Error handling patterns
 - Performance optimization tips
 
 ### Common Issues
+
 - Troubleshooting network mismatches
 - Environment variable problems
 - Private key format issues
@@ -125,8 +129,8 @@ NEXT_PUBLIC_APTOS_PRIVATE_KEY=0x[your_private_key]
 STEP 3 - Client Component (app/components/PaymentClient.tsx):
 import { x402axios } from 'hedera-x402'
 
-const response = await x402axios.get(apiUrl, { 
-  privateKey: process.env.NEXT_PUBLIC_APTOS_PRIVATE_KEY 
+const response = await x402axios.get(apiUrl, {
+  privateKey: process.env.NEXT_PUBLIC_APTOS_PRIVATE_KEY
 })
 
 Response:
@@ -140,19 +144,25 @@ Include: Loading state, error handling, Hedera explorer link
 ## Advanced Features
 
 ### Automatic Type Detection
+
 The MDC file includes TypeScript declarations that help Cursor understand:
+
 - Request/response types
 - Configuration options
 - Error handling patterns
 
 ### Framework Detection
+
 Cursor can automatically detect your framework and provide appropriate examples:
+
 - Next.js App Router patterns
 - Express.js middleware setup
 - React component integration
 
 ### Security Guidance
+
 Built-in security best practices:
+
 - Private key handling
 - Environment variable management
 - Network configuration validation
@@ -160,14 +170,17 @@ Built-in security best practices:
 ## Troubleshooting
 
 ### MDC File Not Working
+
 1. Ensure the file is in `.cursor/rules/hedera-x402.mdc`
 2. Restart Cursor IDE
 3. Check file permissions
 
 ### Missing Examples
+
 The MDC file includes comprehensive examples for all major use cases. If you need something specific, check the [API Reference](/docs/api-reference) or [Examples](/docs/examples).
 
 ### Type Errors
+
 Make sure you have TypeScript configured in your project and the hedera-x402 types are properly imported.
 
 ## Contributing
@@ -183,11 +196,12 @@ If you find issues with the MDC file or want to add new patterns:
 - [Quick Start Guide](/docs/getting-started/quickstart-buyers)
 - [API Reference](/docs/api-reference)
 - [Examples](/docs/examples)
-- [GitHub Repository](https://github.com//Hedera-x402)
+- [GitHub Repository](https://github.com/new-biiee/Hedera-x402)
 
 ## Support
 
 For issues with the Cursor integration:
+
 - Check the [FAQ](/docs/faq)
-- Open an issue on [GitHub](https://github.com//Hedera-x402/issues)
+- Open an issue on [GitHub](https://github.com/new-biiee/Hedera-x402/issues)
 - Join our community discussions
