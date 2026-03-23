@@ -12,3 +12,4 @@ Thumbs.db
 .idea/
 *.log
 hedera-x402@*
+.env

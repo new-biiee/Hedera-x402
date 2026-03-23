@@ -214,7 +214,6 @@ export default function APICallUI() {
   const [loading, setLoading] = useState(false);
   const [loadingApis, setLoadingApis] = useState(true);
   const [flow, setFlow] = useState<FlowState>(initialFlowState());
-  const [hcsRefreshTrigger, setHcsRefreshTrigger] = useState(0);
   const [result, setResult] = useState<{
     data?: any;
     txHash?: string;
@@ -226,7 +225,6 @@ export default function APICallUI() {
 
   const DEMO_PRIVATE_KEY = process.env.NEXT_PUBLIC_DEMO_PRIVATE_KEY;
   const DEMO_ACCOUNT_ID = process.env.NEXT_PUBLIC_DEMO_BUYER_ACCOUNT_ID;
-  const DEMO_AGENT_ID = process.env.NEXT_PUBLIC_DEMO_AGENT_ID ?? null;
   const network =
     process.env.NEXT_PUBLIC_HEDERA_NETWORK === "hedera-mainnet"
       ? "mainnet"
@@ -338,15 +336,6 @@ export default function APICallUI() {
     activeEntry ??
     errorEntry ??
     (doneEntries.length ? doneEntries[doneEntries.length - 1] : null);
-
-  const visibleEntries = stepEntries
-    .filter(
-      (entry) =>
-        entry.state.status === "active" ||
-        entry.state.status === "done" ||
-        entry.state.status === "error",
-    )
-    .sort((a, b) => b.index - a.index);
 
   return (
     <div className="min-h-screen bg-transparent pt-0 pb-20">
@@ -503,24 +492,7 @@ export default function APICallUI() {
                   </pre>
                 </div>
               )}
-
-              {result?.txHash && (
-                <FeedbackWidget
-                  key={result.txHash}
-                  agentId={DEMO_AGENT_ID}
-                  txHash={result.txHash}
-                  clientAddress={DEMO_ACCOUNT_ID}
-                  onAttested={() => setHcsRefreshTrigger((n) => n + 1)}
-                  applyStep={applyStep}
-                />
-              )}
             </div>
-          </div>
-
-          {/* ── Right: Hedera Service Hub panels ── */}
-          <div className="lg:col-span-1 flex flex-col gap-3">
-            <HTSIdentityPassport agentId={DEMO_AGENT_ID} />
-            <HCSLiveTrustFeed agentId={DEMO_AGENT_ID} refreshTrigger={hcsRefreshTrigger} />
           </div>
 
           {/* ── Middle: live flow diagram ── */}
@@ -563,10 +535,11 @@ export default function APICallUI() {
               </div>
               <div className="flex rounded-xl w-full justify-between gap-6">
                 <div className="space-y-2 w-[97%]">
-                  {STEP_DEFS.map((def, i) => (
+                  {/* Skipping last step */}
+                  {STEP_DEFS.slice(0, -1).map((def, i) => (
                     <div key={def.id}>
                       <StepCard def={def} state={flow[def.id]} index={i} />
-                      {i < STEP_DEFS.length - 1 && (
+                      {i < STEP_DEFS.length - 2 && (
                         <div className="flex justify-center my-1">
                           <ArrowDown
                             className={[

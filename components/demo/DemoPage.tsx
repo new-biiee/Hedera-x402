@@ -112,8 +112,8 @@ export default function DemoPage() {
   const allDone = STEP_DEFS.every((s) => flow[s.id].status === "done");
 
   return (
-    <div className={`min-h-screen ${styles["header_main_bg"]} py-12`}>
-      <div className="max-w-6xl mx-auto px-4">
+    <div className={`min-h-screen ${styles["header_main_bg"]} py-12 w-full`}>
+      <div className="max-w-7xl mx-auto px-4">
         <div className="text-left mb-8">
           <h1
             className="text-5xl font-bold mb-3"

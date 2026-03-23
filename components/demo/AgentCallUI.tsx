@@ -691,7 +691,7 @@ export default function AgentCallUI() {
   const isLocked = thinking || paying;
 
   return (
-    <div className="max-w-6xl bg-transparent">
+    <div className="max-w-7xl bg-transparent">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-2xl font-semibold text-pink-200">Agentic Call</h2>
         <div className="flex items-center gap-2">
@@ -714,7 +714,7 @@ export default function AgentCallUI() {
       <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4">
         {/* ── Chat panel ── */}
         <div
-          className="flex flex-col rounded-xl border border-pink-200/20 overflow-hidden bg-transparent lg:col-span-5"
+          className="flex flex-col rounded-xl border border-pink-200/20 overflow-hidden bg-transparent lg:col-span-6"
           style={{ height: 600 }}
         >
           {/* Messages */}
@@ -792,7 +792,7 @@ export default function AgentCallUI() {
         </div>
 
         {/* ── Flow panel ── */}
-        <div className="lg:col-span-4 h-[600px]">
+        <div className="lg:col-span-3 h-[600px]">
           <FlowPanel flow={flow} paying={paying} />
         </div>
 
