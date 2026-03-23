@@ -13,7 +13,7 @@ export default function HederaGrid() {
       icon: <Code2 className="w-5 h-5 text-pink-200" />,
     },
     {
-      title: "$0.0001 Per Request",
+      title: "Pay Per-Request",
       description: "Hedera's fixed-fee model makes true micropayments viable. No gas surprises — agents and clients pay only the API price in HBAR.",
       icon: <Zap className="w-5 h-5 text-pink-200" />,
     },

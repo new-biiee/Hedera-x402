@@ -59,6 +59,7 @@ export default function HederaMain() {
 
           {/* Quick Install */}
           <div className="flex flex-col gap-4 justify-center w-full lg:w-auto">
+            {/* 
             <div className={`p-6 rounded-xl border border-pink-200/20 bg-black/35 backdrop-blur-md hover:border-pink-300/40 hover:bg-black/45 transition-colors`}>
               <div className="flex items-center gap-2 text-base text-pink-100">
                 <Download className="w-5 h-5 text-pink-200" />
@@ -66,6 +67,7 @@ export default function HederaMain() {
                 <span className="text-pink-200/90">weekly downloads</span>
               </div>
             </div>
+            */}
 
             <div className={`p-6 rounded-xl border border-pink-200/20 bg-black/35 backdrop-blur-md hover:border-pink-300/40 hover:bg-black/45 transition-colors`}>
               {npmStats && (
