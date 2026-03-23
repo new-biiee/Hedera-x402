@@ -264,8 +264,7 @@ This project is open-source and actively seeking contributions to define the fut
 
 ## Contact
 
-**Twitter** - [@Krieger](https://twitter.com/Startup_dmr)  
-**Mail** - prsumit35@gmail.com
+**Mail** - gsg.gaming67@gmail.com
 
 ## Acknowledgment
 
