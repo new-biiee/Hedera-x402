@@ -275,3 +275,5 @@ Special thanks to **Hedera** for providing the high-throughput, low-latency infr
 - **Hedera Developer Portal:** [docs.hedera.com](https://docs.hedera.com)
 - **x402 Protocol Specification:** [github.com/coinbase/x402](https://github.com/coinbase/x402)
 - **ERC-8004 Standard:** [Hedera Agent Trust Layer](https://eips.ethereum.org/EIPS/eip-8004)
+
+<!-- new -->
