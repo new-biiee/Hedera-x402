@@ -22,6 +22,7 @@ import HTSIdentityPassport from "./HTSIdentityPassport";
 import HCSLiveTrustFeed from "./HCSLiveTrustFeed";
 import FeedbackWidget from "./FeedbackWidget";
 import { formatHbar, formatUsdc } from "@/lib/protected-apis-config";
+import { AuditResponse } from "./HCSLiveTrustFeed";
 
 // ── Types ─────────────────────────────────────────────────────────────────
 
@@ -428,7 +429,6 @@ export default function AgentCallUI() {
   const [paying, setPaying] = useState(false);
   const [selectedLLM, setSelectedLLM] = useState("gemini-2.5-flash");
   const [flow, setFlow] = useState<FlowState>(initialFlowState());
-  const [hcsRefreshTrigger, setHcsRefreshTrigger] = useState(0);
 
   // Track the pending confirmation so we can act on it
   const pendingConfirmRef = useRef<{
@@ -690,6 +690,35 @@ export default function AgentCallUI() {
 
   const isLocked = thinking || paying;
 
+  const [HCSloading, setHCSLoading] = useState(false);
+  const [HCSerror, setHCSError] = useState<string | null>(null);
+  const [HCSdata, setHCSData] = useState<AuditResponse | null>(null);
+
+  // HCSLiveTrustFeed
+  const fetchHCSLiveTrustFeed = () => {
+    const agentId = DEMO_AGENT_ID;
+    if (!agentId) return;
+
+    setHCSLoading(true);
+    setHCSError(null);
+
+    fetch(`/api/erc8004/reputation/audit?agentId=${encodeURIComponent(agentId)}`)
+      .then((r) => r.json())
+      .then((json: AuditResponse) => {
+        if (json.success) {
+          setHCSData(json);
+        } else {
+          setHCSError(json.error || "Audit failed");
+        }
+      })
+      .catch(() => setHCSError("Failed to fetch HCS feed"))
+      .finally(() => setHCSLoading(false));
+  };
+
+  useEffect(() => {
+    fetchHCSLiveTrustFeed();
+  }, [DEMO_AGENT_ID]);
+
   return (
     <div className="max-w-7xl bg-transparent">
       <div className="flex items-center justify-between mb-4">
@@ -745,7 +774,10 @@ export default function AgentCallUI() {
                         agentId={DEMO_AGENT_ID}
                         txHash={(msg as ResultMessage).txHash}
                         clientAddress={DEMO_ACCOUNT_ID}
-                        onAttested={() => setHcsRefreshTrigger((n) => n + 1)}
+                        onAttested={() => {
+                          console.log("Attestation submitted");
+                          fetchHCSLiveTrustFeed();
+                        }}
                         applyStep={applyStep}
                       />
                     </div>
@@ -799,7 +831,12 @@ export default function AgentCallUI() {
         {/* ── Hedera Service Hub panels ── */}
         <div className="lg:col-span-3 flex flex-col gap-3 h-[600px] overflow-y-auto">
           <HTSIdentityPassport agentId={DEMO_AGENT_ID} />
-          <HCSLiveTrustFeed agentId={DEMO_AGENT_ID} refreshTrigger={hcsRefreshTrigger} />
+          <HCSLiveTrustFeed
+            agentId={DEMO_AGENT_ID}
+            data={HCSdata}
+            loading={HCSloading}
+            error={HCSerror}
+          />
         </div>
       </div>
 

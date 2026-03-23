@@ -21,7 +21,7 @@ interface HCSAudit {
   verificationNote: string;
 }
 
-interface AuditResponse {
+export interface AuditResponse {
   success: boolean;
   topicId?: string;
   network?: string;
@@ -31,8 +31,10 @@ interface AuditResponse {
 }
 
 interface Props {
+  data: AuditResponse | null;
+  loading: boolean;
+  error: string | null;
   agentId: string | null;
-  refreshTrigger?: number;
 }
 
 function StarRating({ score }: { score: number }) {
@@ -73,30 +75,14 @@ function truncateAddress(addr: string): string {
   return `${addr.slice(0, 8)}…${addr.slice(-6)}`;
 }
 
-export default function HCSLiveTrustFeed({ agentId, refreshTrigger = 0 }: Props) {
-  const [data, setData] = useState<AuditResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+export default function HCSLiveTrustFeed({ 
+  data,
+  loading,
+  error,
+  agentId,
+ }: Props) {
   const [expanded, setExpanded] = useState(false);
-
-  useEffect(() => {
-    if (!agentId) return;
-
-    setLoading(true);
-    setError(null);
-
-    fetch(`/api/erc8004/reputation/audit?agentId=${encodeURIComponent(agentId)}`)
-      .then((r) => r.json())
-      .then((json: AuditResponse) => {
-        if (json.success) {
-          setData(json);
-        } else {
-          setError(json.error || "Audit failed");
-        }
-      })
-      .catch(() => setError("Failed to fetch HCS feed"))
-      .finally(() => setLoading(false));
-  }, [agentId, refreshTrigger]);
+  const [version, setVersion] = useState<number>(0);
 
   const audit = data?.hcsAudit;
   const messages = data?.messages ?? [];
@@ -127,7 +113,7 @@ export default function HCSLiveTrustFeed({ agentId, refreshTrigger = 0 }: Props)
           <span className="ml-auto flex items-center gap-1.5 text-xs text-zinc-400 shrink-0">
             <StarRating score={audit.averageScore} />
             <span className="font-semibold" style={{ color: audit.trustLevelColor || "#6ee7b7" }}>
-              {audit.messageCount}
+              {audit.averageScore.toFixed(1)}/5
             </span>
           </span>
         )}

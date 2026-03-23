@@ -58,7 +58,7 @@ export default function HederaMain() {
           </div>
 
           {/* Quick Install */}
-          <div className="flex flex-col gap-4 justify-center w-full lg:w-auto">
+          <div className="flex flex-col gap-4 justify-top w-full lg:w-auto">
             {/* 
             <div className={`p-6 rounded-xl border border-pink-200/20 bg-black/35 backdrop-blur-md hover:border-pink-300/40 hover:bg-black/45 transition-colors`}>
               <div className="flex items-center gap-2 text-base text-pink-100">

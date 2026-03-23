@@ -339,7 +339,7 @@ export default function APICallUI() {
 
   return (
     <div className="min-h-screen bg-transparent pt-0 pb-20">
-      <div className="max-w-5xl">
+      <div className="max-w-7xl">
         <p className="text-white/70 text-sm mb-5">
           Select a protected API endpoint, then watch the agent discover the
           price, sign a Hedera transaction for{" "}

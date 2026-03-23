@@ -114,7 +114,7 @@ console.log(result.data);`,
         </div>
 
         {/* Code Example Section */}
-        <div className="container mx-auto px-6 pb-24 max-w-5xl">
+        {/* <div className="container mx-auto px-6 pb-24 max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-3">
               Get started in three steps
@@ -135,7 +135,7 @@ console.log(result.data);`,
               />
             ))}
           </div>
-        </div>
+        </div> */}
         <Footer />
     </div>
   )
