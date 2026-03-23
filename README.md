@@ -245,10 +245,10 @@ await client.reputation.submitFeedback({
   but the actual display will max out at GitHub's content width.
 -->
 <p align="center">
-  <img src="./assets/x402-chainlink_1.gif" width="100%" style="max-width:100%;height:auto;" alt="x402-chainlink demo"/>
+  <img src="./app/assets/demo.gif" width="100%" style="max-width:100%;height:auto;" alt="x402 demo"/>
 </p>
 
-Workflow tx: [0x516df53fbc3f38f92bfa403916c3c6eb0b014c3f6d086fad2073865029fea517](https://sepolia.basescan.org/tx/0x516df53fbc3f38f92bfa403916c3c6eb0b014c3f6d086fad2073865029fea517)
+Workflow tx: [https://hashscan.io/testnet/transaction/0.0.8325660@1774262944.983927091](https://hashscan.io/testnet/transaction/0.0.8325660@1774262944.983927091)
 
 ## Contributing & Next Steps
 

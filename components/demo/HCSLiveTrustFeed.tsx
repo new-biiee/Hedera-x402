@@ -223,10 +223,6 @@ export default function HCSLiveTrustFeed({ agentId, refreshTrigger = 0 }: Props)
                           </span>
                         </div>
                         <div className="flex items-center gap-2 text-xs text-zinc-500">
-                          <span>Consensus:</span>
-                          <span className="text-zinc-300 font-mono">
-                            {formatTimestamp(msg.timestamp)}
-                          </span>
                         </div>
                         {msg.paymentVerified && (
                           <span className="inline-block text-xs bg-blue-900/30 text-blue-300 border border-blue-500/20 px-1 rounded">
